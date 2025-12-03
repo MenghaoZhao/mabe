@@ -34,6 +34,7 @@ class MouseVideoGenerator:
         
         # 读取parquet文件
         df = pd.read_parquet(file_path)
+        print(df.head())
         return df
     
     def get_behavior_label(self, mouse_id, frame_number):
@@ -80,9 +81,9 @@ class MouseVideoGenerator:
                         cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 1)
             
             # 获取并绘制行为标签
-            behavior = self.get_behavior_label(mouse_id, frame_number)
-            cv2.putText(frame, f"{behavior}", (img_x - 20, img_y + 25), 
-                        cv2.FONT_HERSHEY_SIMPLEX, 0.4, (255, 255, 255), 1)
+            # behavior = self.get_behavior_label(mouse_id, frame_number)
+            # cv2.putText(frame, f"{behavior}", (img_x - 20, img_y + 25), 
+            #             cv2.FONT_HERSHEY_SIMPLEX, 0.4, (255, 255, 255), 1)
         
         # 绘制帧号
         cv2.putText(frame, f"Frame: {frame_number}", (10, 20), 
@@ -97,7 +98,7 @@ class MouseVideoGenerator:
         
         # 确定帧范围
         if end_frame is None:
-            end_frame = tracking_data['frame'].max()
+            end_frame = tracking_data['video_frame'].max()
         
         # 创建视频编写器
         fourcc = cv2.VideoWriter_fourcc(*'mp4v')
@@ -107,7 +108,7 @@ class MouseVideoGenerator:
         # 处理每个帧
         for frame_number in range(start_frame, end_frame + 1):
             # 获取当前帧的数据
-            frame_data = tracking_data[tracking_data['frame'] == frame_number]
+            frame_data = tracking_data[tracking_data['video_frame'] == frame_number]
             
             if frame_data.empty:
                 # 如果当前帧没有数据，创建一个空白帧
@@ -127,7 +128,7 @@ class MouseVideoGenerator:
         
         # 释放资源
         out.release()
-        cv2.destroyAllWindows()
+        # cv2.destroyAllWindows()
         
         print(f"Video generated successfully: {output_video_path}")
 
