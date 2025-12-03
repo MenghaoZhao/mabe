@@ -88,5 +88,6 @@ def generate_mouse_video(tracking_file, output_file, fps=30, frame_size=(640, 48
 if __name__ == '__main__':
     # 示例用法
     tracking_file = 'h:/kaggle/MABe-mouse-behavior-detection/train_tracking/BoisterousParrot/402963089.parquet'
+    # tracking_file = 'h:/kaggle/MABe-mouse-behavior-detection/train_tracking/AdaptableSnail/1643942986.parquet'
     output_file = 'h:/kaggle/MABe-mouse-behavior-detection/mouse_behavior_video.mp4'
     generate_mouse_video(tracking_file, output_file)
